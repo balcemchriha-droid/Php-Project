@@ -15,6 +15,13 @@
     <ul class="navbar-nav ms-auto align-items-center gap-2">
       <li class="nav-item"><a class="nav-link" href="index.php">Accueil</a></li>
       <li class="nav-item"><a class="nav-link" href="index.php?page=cart">Panier (<?= array_sum($_SESSION['cart'] ?? []) ?>)</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.php?page=cart">Panier (<?= array_sum($_SESSION['cart'] ?? []) ?>)</a></li>
+
+      <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+        <li class="nav-item"><a class="nav-link text-warning" href="index.php?page=admin-orders"><i class="bi bi-receipt"></i> Commandes</a></li>
+        <li class="nav-item"><a class="nav-link text-warning" href="index.php?page=admin-products"><i class="bi bi-box-seam"></i> Produits</a></li>
+        <li class="nav-item"><a class="nav-link text-warning" href="index.php?page=admin-categories"><i class="bi bi-tags"></i> Catégories</a></li>
+      <?php endif; ?>
       <?php if (isLogged()): ?>
         <li class="nav-item text-white">Bonjour <?= e($_SESSION['name']) ?></li>
         <li class="nav-item"><a class="btn btn-secondary btn-sm" href="index.php?page=logout">Déconnexion</a></li>
