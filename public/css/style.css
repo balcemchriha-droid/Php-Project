@@ -1,0 +1,6 @@
+body { background: #f7f8fa; }
+.product-img { height: 160px; object-fit: contain; }
+.site-footer { background: #212529; color: #ddd; padding: 30px 0 10px; margin-top: 40px; }
+.site-footer a { color: #ddd; text-decoration: none; }
+.site-footer ul { list-style: none; padding: 0; }
+.social-links a { margin-right: 10px; }
