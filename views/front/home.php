@@ -1,1 +1,0 @@
-<h2>Bienvenue dans notre boutique</h2>

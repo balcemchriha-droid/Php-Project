@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../model/AdminOrderRepository.php';
+require_once __DIR__ . '/../config/mail.php';
 
 class AdminOrderController {
     private AdminOrderRepository $repo;
@@ -28,6 +29,36 @@ class AdminOrderController {
             'items' => $this->repo->items($id),
             'flash' => flash(),
         ]);
+    }
+
+    public function validate(): void {
+        checkCsrf();
+        $id   = (int) ($_POST['id'] ?? 0);
+        $date = $_POST['delivery_date'] ?? '';
+        $back = "admin-order&id=$id";
+
+        // The date must be a real Y-m-d date and not in the past
+        $d = DateTime::createFromFormat('Y-m-d', $date);
+        if (!$d || $d->format('Y-m-d') !== $date || $date < date('Y-m-d')) {
+            flash('Invalid delivery date.');
+            redirect($back);
+        }
+
+        if (!$this->repo->validate($id, $date)) {
+            flash('Only pending orders can be validated.');
+            redirect($back);
+        }
+
+        // Order is validated in the database: now tell the customer
+        try {
+            $sent = sendOrderValidatedMail($this->repo->find($id), $this->repo->items($id), $date);
+        } catch (Throwable $e) {   // e.g. mail.local.php missing
+            error_log('Mail error: ' . $e->getMessage());
+            $sent = false;
+        }
+        flash($sent ? 'Order validated and e-mail sent.'
+                    : 'Order validated, but the e-mail could not be sent.');
+        redirect($back);
     }
 
     public function cancel(): void {
